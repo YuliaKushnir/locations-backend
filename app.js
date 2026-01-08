@@ -48,7 +48,7 @@ app.use((error, req, res, next) => {
 });
 
 mongoose
-  .connect(`mongodb+srv://yuliia:12345678@cluster0.lsv96ln.mongodb.net/places`)
+  .connect(`mongodb+srv://${process.env.DB_USER}${process.env.MONGO}`)
   .then(() => {
     app.listen(5000);
   })
@@ -57,3 +57,5 @@ mongoose
   });
 
 // app.listen(5000);
+console.log('--------------------------------------------')
+console.log(`mongodb+srv://${process.env.DB_USER}:${process.env.MONGO_DB_PASSWORD}@cluster0.lsv96ln.mongodb.net/?appName=Cluster0`)
