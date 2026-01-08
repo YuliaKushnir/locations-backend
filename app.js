@@ -3,6 +3,7 @@ const path = require('path');
 
 const express = require('express');
 const bodyParser = require('body-parser');
+const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 
 const placesRoutes = require('./routes/places-routes');
@@ -10,6 +11,7 @@ const usersRoutes = require('./routes/users-routes');
 const HttpError = require('./models/http-error');
 
 const app = express();
+dotenv.config();
 
 app.use(bodyParser.json());
 
@@ -48,7 +50,8 @@ app.use((error, req, res, next) => {
 });
 
 mongoose
-  .connect(`mongodb+srv://${process.env.DB_USER}${process.env.MONGO}`)
+  .connect(`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_HOST}/?appName=Cluster0`)
+  // mongodb+srv://yuliia:<db_password>@cluster0.lsv96ln.mongodb.net/?appName=Cluster0
   .then(() => {
     app.listen(5000);
   })
@@ -58,4 +61,4 @@ mongoose
 
 // app.listen(5000);
 console.log('--------------------------------------------')
-console.log(`mongodb+srv://${process.env.DB_USER}:${process.env.MONGO_DB_PASSWORD}@cluster0.lsv96ln.mongodb.net/?appName=Cluster0`)
+console.log(`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_HOST}/${process.env.DB_NAME}`)
