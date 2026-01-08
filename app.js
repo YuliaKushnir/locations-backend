@@ -48,7 +48,7 @@ app.use((error, req, res, next) => {
 });
 
 mongoose
-  .connect(`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.lsv96ln.mongodb.net/${process.env.DB_NAME}`)
+  .connect(`mongodb+srv://yuliia:12345678@cluster0.lsv96ln.mongodb.net/places`)
   .then(() => {
     app.listen(5000);
   })
