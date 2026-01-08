@@ -171,6 +171,7 @@ const deletePlace = async (req, res, next) => {
   const placeId = req.params.pid;
 
   let place;
+  console.log(place);
   try {
     place = await Place.findById(placeId).populate('creator');
   } catch (err) {
@@ -199,9 +200,11 @@ const deletePlace = async (req, res, next) => {
   try {
     const sess = await mongoose.startSession();
     sess.startTransaction();
-    await place.remove({ session: sess });
-    place.creator.places.pull(place);
+    
+    await place.deleteOne({ session: sess });
+    place.creator.places.pull(place._id);
     await place.creator.save({ session: sess });
+    
     await sess.commitTransaction();
   } catch (err) {
     const error = new HttpError(
